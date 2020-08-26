@@ -116,7 +116,7 @@
 }
 ```
 
-[Go to Top of Page](#Top) | [Home](Home.md)
+[Go to Top of Page](#Top) | [Home](Home)
 
 ### <a id="GetCellars"> GetCellars</a> ###
 
@@ -152,7 +152,7 @@
 ]
 ```
 
-[Go to Top of Page](#Top) | [Home](Home.md)
+[Go to Top of Page](#Top) | [Home](Home)
 
 ### <a id="GetCellarSummaryBottles"> GetCellarsSummaryBottles</a> ###
 
@@ -197,7 +197,7 @@
 ]
 ```
 
-[Go to Top of Page](#Top) | [Home](Home.md)
+[Go to Top of Page](#Top) | [Home](Home)
 
 ### <a id="GetInventoryReportHtml">GetInventoryReportHtml</a> ###
 
@@ -217,6 +217,6 @@
 
 See Function Code (GetInventoryReport.cs) and the ReportPieces.cs class to see how the report is constructed.
 
-[Go to Top of Page](#Top) | [Home](Home.md)
+[Go to Top of Page](#Top) | [Home](Home)
 
 
