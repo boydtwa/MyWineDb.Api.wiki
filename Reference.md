@@ -9,10 +9,11 @@
 - [Get Cellar Bottle Details](#GetCellarBottleDetails)
 - [Get Cellars](#GetCellars)
 - [Get Cellar Summary Bottles](#GetCellarSummaryBottles)
-- [Get Inventory Report Html](#GetInventoryReportHtml)  
+- [Get Inventory Report Html](#GetInventoryReportHtml) 
+- [Get Bottle Tree](#GetBottleTree)
 
 
-### <a id="GetCellarBottleDetails">GetCellarBottleDetails</a> ###
+### <a id="GetCellarBottleDetails">Get Cellar Bottle Details</a> ###
 
 | | |
 | - | - |
@@ -118,7 +119,7 @@
 
 [Go to Top of Page](#Top) | [Home](Home)
 
-### <a id="GetCellars"> GetCellars</a> ###
+### <a id="GetCellars"> Get Cellars</a> ###
 
 | | |
 | - | - |
@@ -154,7 +155,7 @@
 
 [Go to Top of Page](#Top) | [Home](Home)
 
-### <a id="GetCellarSummaryBottles"> GetCellarsSummaryBottles</a> ###
+### <a id="GetCellarSummaryBottles"> Get Cellars Summary Bottles</a> ###
 
 | | |
 | - | - |
@@ -199,7 +200,7 @@
 
 [Go to Top of Page](#Top) | [Home](Home)
 
-### <a id="GetInventoryReportHtml">GetInventoryReportHtml</a> ###
+### <a id="GetInventoryReportHtml">Get Inventory Report Html</a> ###
 
 | | |
 | - | - |
@@ -216,6 +217,74 @@
 **Response:**
 
 See Function Code (GetInventoryReport.cs) and the ReportPieces.cs class to see how the report is constructed.
+
+[Go to Top of Page](#Top) | [Home](Home)
+
+### <a id="GetBottleTree">Get Bottle Tree</a> ###
+
+| | |
+| - | - |
+| Description | Gets a Hierarchical Tree for displaying Wine HTML based Inventory report |
+| Uri | /api/GetBottleTree?code=\<function code\>  |
+| Method | GET |
+
+
+**Headers:** None 
+
+
+**Body:**
+```javascript
+{"PartitionKey":"<email of user>","RowKey":"<cellar GUID"}
+```
+**Response:**
+
+```javascript
+[
+    {
+        "Title": "<Vintage Year>",
+        "Count": "<Count of Bottles in Vintage as Integer>",
+        "IsParent": "<bool always true for Vintage Years>",
+        "ChildNodes": [
+            {
+                "Title": "<Wine Color>",
+                "IsParent":"<bool always true for Wine Color>",
+                "Count": "<Count of Bottles in Wine Color as Integer>",
+                "ChildNodes": [
+                    {
+                        "Title": "<Wine Type>",
+                        "IsParent": "<bool always true for Wine Type>",
+                        "Count": "<Count of Bottles in Wine Type as Integer>",
+                        "ChildNodes": [
+                            {
+                                "Title": "<Country-Region>",
+                                "IsParent": "<bool always true for Country-Region>",
+                                "Count": "<Count of Bottles in Country-Region as Integer>",
+                                "ChildNodes": [
+                                    {
+                                        "Title": "<Winery>",
+                                        "Count": "<Count of Bottles in Winery as Integer>",
+                                        "IsParent": "<bool always true for Winery>",
+                                        "ChildNodes": [
+                                            {
+                                                "Title": "<Name of Wine>",
+                                                "IsParent": "<bool always true for Name of Wine>",
+                                                "Count": "<Count of Bottles in Wine Color as Integer>",
+                                                "ChildNodes": [
+                                                    {
+                                                        "Title": "<Bar Code For Wine>",
+                                                        "IsParent": "<bool always false for Bar Code for Wine>",
+                                                        "Count": 1,
+                                                        "WineBottleId": {
+                                                            "PartitionKey": "<email address>",
+                                                            "RowKey": "<Cellar GUID>-<Winery GUID>-<Wine GUID>-<WineBottle GUID>-<Bottle GUID>",
+                                                            "TimeStamp": "<Timestamp of Insert/Update>"
+                                                        }}]}]}]}]}]}]},
+    {
+        "Title": "<Vintage Year>",
+        ...
+    }
+]
+```
 
 [Go to Top of Page](#Top) | [Home](Home)
 
